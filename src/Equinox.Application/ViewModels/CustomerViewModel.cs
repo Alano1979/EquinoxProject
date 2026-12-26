@@ -27,6 +27,6 @@ namespace Equinox.Application.ViewModels
         public DateTime BirthDate { get; set; }
 
         [DisplayName("Active")]
-        public bool Active { get; set; } = true;
+        public virtual bool Active { get; set; } = true;
     }
 }
