@@ -78,7 +78,8 @@ namespace Equinox.UI.Web.Configurations
                 Guid.NewGuid(),
                 "Eduardo Pires",
                 "contato@eduardopires.net.br",
-                new DateTime(1982, 04, 24));
+                new DateTime(1982, 04, 24),
+                true);
 
             await context.Customers.AddAsync(customer);
             
@@ -87,7 +88,8 @@ namespace Equinox.UI.Web.Configurations
             var customerEvent = new CustomerRegisteredEvent(customer.Id,
                                                             customer.Name,
                                                             customer.Email,
-                                                            customer.BirthDate);
+                                                            customer.BirthDate,
+                                                            customer.Active);
 
             var serializedData = JsonConvert.SerializeObject(customerEvent);
 

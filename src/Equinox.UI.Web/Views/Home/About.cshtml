@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Sobre";
+}
+
+<div lang="pt-BR">
+    <h1>Sobre o Equinox</h1>
+    <p class="lead">
+        O Equinox é um projeto open-source em .NET que mostra, em uma aplicação simples de gestão de clientes,
+        como aplicar na prática tecnologias e padrões de arquitetura comuns no mercado.
+    </p>
+    <hr />
+
+    <h2>Principais funcionalidades</h2>
+    <div class="row mt-3">
+        <div class="col-md-6 mb-3">
+            <h3 class="h5"><span class="fas fa-users" aria-hidden="true"></span> Gestão de clientes</h3>
+            <p>
+                Liste, consulte, cadastre, edite e remova clientes. Cada cadastro tem nome, e-mail,
+                data de nascimento e situação (ativo ou inativo).
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 class="h5"><span class="fas fa-check-circle" aria-hidden="true"></span> Validação dos dados</h3>
+            <p>
+                Não é possível cadastrar dois clientes com o mesmo e-mail, e todo cliente precisa ter
+                pelo menos 18 anos.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 class="h5"><span class="fas fa-clock" aria-hidden="true"></span> Histórico de alterações</h3>
+            <p>
+                Cada cadastro, edição ou remoção fica registrado. Na lista de clientes, o botão de histórico
+                mostra o que mudou, quando e por quem.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 class="h5"><span class="fas fa-lock" aria-hidden="true"></span> Contas e permissões</h3>
+            <p>
+                Qualquer visitante pode consultar os clientes e o histórico. Para cadastrar e editar, basta criar
+                uma conta e entrar. Remover clientes exige uma permissão específica.
+            </p>
+        </div>
+    </div>
+    <p>
+        <a asp-controller="Customer" asp-action="Index" class="btn btn-primary">Ver clientes</a>
+    </p>
+    <hr />
+
+    <h2>Por dentro</h2>
+    <ul>
+        <li><strong>API REST:</strong> um projeto separado oferece a gestão de clientes via API, com autenticação JWT e documentação no Swagger.</li>
+        <li><strong>Arquitetura:</strong> camadas com responsabilidades separadas, usando DDD, CQRS e Event Sourcing.</li>
+        <li><strong>Tecnologias:</strong> .NET 10, ASP.NET Core MVC, Entity Framework Core e ASP.NET Identity.</li>
+    </ul>
+</div>

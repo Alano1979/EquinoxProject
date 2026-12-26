@@ -40,7 +40,7 @@ namespace Equinox.Services.Api.Controllers
 
         [CustomAuthorize("Customers", "Write")]
         [HttpPut("customer")]
-        public async Task<IActionResult> Put([FromBody]CustomerViewModel customerViewModel)
+        public async Task<IActionResult> Put([FromBody]UpdateCustomerViewModel customerViewModel)
         {
             return !ModelState.IsValid ? CustomResponse(ModelState) : CustomResponse(await _customerAppService.Update(customerViewModel));
         }

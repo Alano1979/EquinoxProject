@@ -5,12 +5,13 @@ namespace Equinox.Domain.Events
 {
     public class CustomerUpdatedEvent : Event
     {
-        public CustomerUpdatedEvent(Guid id, string name, string email, DateTime birthDate)
+        public CustomerUpdatedEvent(Guid id, string name, string email, DateTime birthDate, bool active)
         {
             Id = id;
             Name = name;
             Email = email;
             BirthDate = birthDate;
+            Active = active;
             AggregateId = id;
         }
         public Guid Id { get; set; }
@@ -20,5 +21,7 @@ namespace Equinox.Domain.Events
         public string Email { get; private set; }
 
         public DateTime BirthDate { get; private set; }
+
+        public bool Active { get; private set; }
     }
 }

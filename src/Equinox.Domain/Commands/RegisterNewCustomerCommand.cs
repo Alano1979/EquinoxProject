@@ -5,11 +5,12 @@ namespace Equinox.Domain.Commands
 {
     public class RegisterNewCustomerCommand : CustomerCommand
     {
-        public RegisterNewCustomerCommand(string name, string email, DateTime birthDate)
+        public RegisterNewCustomerCommand(string name, string email, DateTime birthDate, bool active)
         {
             Name = name;
             Email = email;
             BirthDate = birthDate;
+            Active = active;
         }
 
         public override bool IsValid()

@@ -17,7 +17,8 @@ namespace Equinox.Application.Extensions
                 Id = customer.Id,
                 Name = customer.Name,
                 Email = customer.Email,
-                BirthDate = customer.BirthDate
+                BirthDate = customer.BirthDate,
+                Active = customer.Active
             };
         }
 
@@ -30,21 +31,21 @@ namespace Equinox.Application.Extensions
         {
             if (customer == null) return null;
 
-            return new Customer(customer.Id, customer.Name, customer.Email, customer.BirthDate);
+            return new Customer(customer.Id, customer.Name, customer.Email, customer.BirthDate, customer.Active);
         }
 
         public static RegisterNewCustomerCommand ToRegisterCommand(this CustomerViewModel customer)
         {
             if (customer == null) return null;
 
-            return new RegisterNewCustomerCommand(customer.Name, customer.Email, customer.BirthDate);
+            return new RegisterNewCustomerCommand(customer.Name, customer.Email, customer.BirthDate, customer.Active);
         }
 
         public static UpdateCustomerCommand ToUpdateCommand(this CustomerViewModel customer)
         {
             if (customer == null) return null;
 
-            return new UpdateCustomerCommand(customer.Id, customer.Name, customer.Email, customer.BirthDate);
+            return new UpdateCustomerCommand(customer.Id, customer.Name, customer.Email, customer.BirthDate, customer.Active);
         }
     }
 }
