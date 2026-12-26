@@ -25,5 +25,8 @@ namespace Equinox.Application.ViewModels
         [DataType(DataType.Date, ErrorMessage = "Data em formato inválido")]
         [DisplayName("Birth Date")]
         public DateTime BirthDate { get; set; }
+
+        [DisplayName("Active")]
+        public bool Active { get; set; } = true;
     }
 }

@@ -35,6 +35,9 @@ namespace Equinox.Application.EventSourcedNormalizers
                     BirthDate = string.IsNullOrWhiteSpace(change.BirthDate) || change.BirthDate == last.BirthDate
                         ? ""
                         : change.BirthDate.Substring(0,10),
+                    Active = change.Active == last.Active
+                        ? null
+                        : change.Active,
                     Action = string.IsNullOrWhiteSpace(change.Action) ? "" : change.Action,
                     Timestamp = change.Timestamp,
                     Who = change.Who

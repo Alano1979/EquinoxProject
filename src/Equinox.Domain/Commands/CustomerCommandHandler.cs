@@ -21,7 +21,7 @@ namespace Equinox.Domain.Commands
         {
             if (!message.IsValid()) return message.ValidationResult;
 
-            var customer = new Customer(Guid.NewGuid(), message.Name, message.Email, message.BirthDate);
+            var customer = new Customer(Guid.NewGuid(), message.Name, message.Email, message.BirthDate, message.Active);
 
             if (await _customerRepository.GetByEmail(customer.Email) != null)
             {
@@ -29,7 +29,7 @@ namespace Equinox.Domain.Commands
                 return ValidationResult;
             }
 
-            customer.AddDomainEvent(new CustomerRegisteredEvent(customer.Id, customer.Name, customer.Email, customer.BirthDate));
+            customer.AddDomainEvent(new CustomerRegisteredEvent(customer.Id, customer.Name, customer.Email, customer.BirthDate, customer.Active));
 
             _customerRepository.Add(customer);
 
@@ -40,7 +40,7 @@ namespace Equinox.Domain.Commands
         {
             if (!message.IsValid()) return message.ValidationResult;
 
-            var customer = new Customer(message.Id, message.Name, message.Email, message.BirthDate);
+            var customer = new Customer(message.Id, message.Name, message.Email, message.BirthDate, message.Active);
             var existingCustomer = await _customerRepository.GetByEmail(customer.Email);
 
             if (existingCustomer != null && existingCustomer.Id != customer.Id)
@@ -52,7 +52,7 @@ namespace Equinox.Domain.Commands
                 }
             }
 
-            customer.AddDomainEvent(new CustomerUpdatedEvent(customer.Id, customer.Name, customer.Email, customer.BirthDate));
+            customer.AddDomainEvent(new CustomerUpdatedEvent(customer.Id, customer.Name, customer.Email, customer.BirthDate, customer.Active));
 
             _customerRepository.Update(customer);
 

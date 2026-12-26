@@ -24,6 +24,9 @@ namespace Equinox.Infra.Data.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("Id");
 
+                    b.Property<bool>("Active")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("TEXT");
 

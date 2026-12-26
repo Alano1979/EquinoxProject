@@ -5,12 +5,13 @@ namespace Equinox.Domain.Models
 {
     public class Customer : Entity, IAggregateRoot
     {
-        public Customer(Guid id, string name, string email, DateTime birthDate)
+        public Customer(Guid id, string name, string email, DateTime birthDate, bool active)
         {
             Id = id;
             Name = name;
             Email = email;
             BirthDate = birthDate;
+            Active = active;
         }
 
         // Empty constructor for EF
@@ -21,5 +22,7 @@ namespace Equinox.Domain.Models
         public string Email { get; private set; }
 
         public DateTime BirthDate { get; private set; }
+
+        public bool Active { get; private set; }
     }
 }
